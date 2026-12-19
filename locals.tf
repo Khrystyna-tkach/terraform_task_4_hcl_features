@@ -1,5 +1,9 @@
 locals {
-  net_interface = var.net_interface
+  net_interface = [
+    "net_interface_1",
+    "net_interface_2",
+    "net_interface_3"
+  ]
 
   security_rules = [
     {

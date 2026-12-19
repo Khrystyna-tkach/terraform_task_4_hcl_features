@@ -1,9 +1,9 @@
 resource "azurerm_virtual_machine" "main" {
-  count = 3
+  count                 = 3
   name                  = "${var.prefix}-vm-${count.index}"
   location              = azurerm_resource_group.example.location
   resource_group_name   = azurerm_resource_group.example.name
-  network_interface_ids = [azurerm_network_interface.main.id]
+  network_interface_ids = [azurerm_network_interface.main[local.net_interface[count.index]].id]
   vm_size               = "Standard_DS1_v2"
 
   storage_image_reference {
@@ -28,7 +28,7 @@ resource "azurerm_virtual_machine" "main" {
   }
   tags = {
     environment = "staging"
-    owner = "khrystyna"
+    owner       = "khrystyna"
   }
   lifecycle {
     prevent_destroy = true

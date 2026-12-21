@@ -1,5 +1,5 @@
 locals {
-  net_interface = [
+  nic_names = [
     "net_interface_1",
     "net_interface_2",
     "net_interface_3"
